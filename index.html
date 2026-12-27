@@ -139,19 +139,19 @@ requestAnimationFrame(loop);
 function boom(){for(let i=0;i<140;i++){const a=Math.random()*7,v=(Math.random()*7+2)*D;burst.push({x:W/2,y:H*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3*D,s:(Math.random()*2+1)*D,a:1,c:[...COL,'#fff'][Math.random()*5|0]})}}
 
 const $=id=>document.getElementById(id);
-/* --- música de fundo (YouTube: Eu Tava Aqui Pensando) --- */
-const YTID='tWmZvKaxMuE';
+/* --- música de fundo (YouTube: Irina Barros - Viaja) --- */
+const YTID='J3i8EtawtM4',YTSTART=22;
 let ytPlayer=null,ytReady=false,ytWanted=false,ytPlaying=false;
 function setMusicUi(on){const b=$('music');b.textContent=on?'🎵':'🔇';b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Pausar música':'Tocar música')}
 function ytPlay(){ytWanted=true;if(!ytReady||!ytPlayer)return;try{ytPlayer.playVideo()}catch(e){}}
 function ytToggle(){if(ytPlaying){ytWanted=false;try{ytPlayer.pauseVideo()}catch(e){}ytPlaying=false;setMusicUi(false)}else ytPlay()}
 function ytOnReady(){ytReady=true;try{ytPlayer.setVolume(60)}catch(e){}if(ytWanted)ytPlay()}
-function ytOnState(e){const s=e.data;if(s===1||s===3){ytPlaying=true;setMusicUi(true)}else if(s===2){ytPlaying=false;setMusicUi(false)}else if(s===0){if(ytWanted){try{ytPlayer.seekTo(0);ytPlayer.playVideo()}catch(_){}}else{ytPlaying=false;setMusicUi(false)}}}
+function ytOnState(e){const s=e.data;if(s===1||s===3){ytPlaying=true;setMusicUi(true)}else if(s===2){ytPlaying=false;setMusicUi(false)}else if(s===0){if(ytWanted){try{ytPlayer.seekTo(YTSTART);ytPlayer.playVideo()}catch(_){}}else{ytPlaying=false;setMusicUi(false)}}}
 function ytOnError(){ytPlaying=false;setMusicUi(false)}
 (function loadYT(){
  const s=document.createElement('script');s.async=true;s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
  window.onYouTubeIframeAPIReady=function(){
-  const o={width:'1',height:'1',videoId:YTID,playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,loop:1,playlist:YTID},events:{onReady:ytOnReady,onStateChange:ytOnState,onError:ytOnError}};
+  const o={width:'1',height:'1',videoId:YTID,playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,loop:1,playlist:YTID,start:YTSTART},events:{onReady:ytOnReady,onStateChange:ytOnState,onError:ytOnError}};
   if(location.protocol==='https:'||location.protocol==='http:')o.origin=location.origin;
   ytPlayer=window.ytPlayer=new YT.Player('ytbg',o);
  };
