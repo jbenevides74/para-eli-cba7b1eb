@@ -159,6 +159,8 @@ async function unlock(){
   $('pin').blur();go('s6');boom();setTimeout(boom,700);
  }catch(e){$('err').textContent='Hmm… não foi nesse dia 😜 tenta outra vez';$('pin').classList.add('shake');setTimeout(()=>$('pin').classList.remove('shake'),450)}
 }
+$('pin').maxLength=10;
+$('pin').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d});
 $('go').onclick=unlock;$('pin').onkeydown=e=>{if(e.key==='Enter')unlock()};
 $('dl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='Voucher-Massagem-Eli.pdf';document.body.appendChild(a);a.click();a.remove();boom()};
 </script>
