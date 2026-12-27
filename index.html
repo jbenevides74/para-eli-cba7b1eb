@@ -146,7 +146,7 @@ function setMusicUi(on){const b=$('music');b.textContent=on?'🎵':'🔇';b.setA
 function ytPlay(){ytWanted=true;if(!ytReady||!ytPlayer)return;try{ytPlayer.playVideo()}catch(e){}}
 function ytToggle(){if(ytPlaying){ytWanted=false;try{ytPlayer.pauseVideo()}catch(e){}ytPlaying=false;setMusicUi(false)}else ytPlay()}
 function ytOnReady(){ytReady=true;try{ytPlayer.setVolume(60)}catch(e){}if(ytWanted)ytPlay()}
-function ytOnState(e){const s=e.data;if(s===1||s===3){ytPlaying=true;setMusicUi(true)}else if(s===2){ytPlaying=false;setMusicUi(false)}else if(s===0){if(ytWanted){try{ytPlayer.seekTo(YTSTART);ytPlayer.playVideo()}catch(_){}}else{ytPlaying=false;setMusicUi(false)}}}
+function ytOnState(e){const s=e.data;if(s===1||s===3){ytPlaying=true;setMusicUi(true)}else if(s===0){if(ytWanted){try{ytPlayer.seekTo(YTSTART);ytPlayer.playVideo()}catch(_){}}else{ytPlaying=false;setMusicUi(false)}}else{ytPlaying=false;setMusicUi(false)}}
 function ytOnError(){ytPlaying=false;setMusicUi(false)}
 (function loadYT(){
  const s=document.createElement('script');s.async=true;s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
