@@ -2,79 +2,165 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0b1f">
 <title>Para a Eli 💌</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Quicksand,sans-serif;color:#5a2e3b;background:linear-gradient(160deg,#ffe3ea,#fbd0dc 50%,#f6c1d3);overflow-x:hidden}
-.heart{position:fixed;bottom:-30px;font-size:20px;opacity:.6;animation:up linear infinite;pointer-events:none}
-@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-.card{position:relative;width:min(92vw,420px);background:#fff8fa;border-radius:22px;padding:34px 26px;text-align:center;box-shadow:0 18px 50px rgba(160,60,90,.25)}
-h1{font-family:'Dancing Script',cursive;font-size:44px;margin:0 0 6px;color:#c2416b}
-.env{font-size:72px;cursor:pointer;animation:bob 2s ease-in-out infinite;user-select:none}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.hidden{display:none}
-.fade{animation:fade .8s ease}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}}
-.msg{font-size:18px;line-height:1.6;margin:18px 0}
-.from{font-family:'Dancing Script',cursive;font-size:26px;color:#c2416b}
-input{width:100%;font-size:22px;text-align:center;padding:12px;border:2px solid #f0b3c6;border-radius:14px;outline:none;font-family:inherit;color:#5a2e3b;letter-spacing:2px}
-input:focus{border-color:#c2416b}
-button{margin-top:14px;width:100%;padding:14px;font-size:18px;font-family:inherit;font-weight:600;color:#fff;background:#c2416b;border:0;border-radius:14px;cursor:pointer}
-button:active{transform:scale(.98)}
-.hint{font-size:15px;opacity:.8;margin:8px 0 14px}
-.err{color:#b00030;min-height:22px;margin-top:8px;font-size:15px}
-.gift{font-size:15px;opacity:.85;margin-top:16px}
-.shake{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Cormorant Garamond',serif;color:#fbe9ee;background:radial-gradient(ellipse at bottom,#4a1430 0%,#24102b 45%,#0d0612 100%);overflow:hidden}
+canvas{position:fixed;inset:0;z-index:0}
+.scene{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.scene.on{opacity:1;pointer-events:auto}
+.script{font-family:'Great Vibes',cursive;font-weight:400;color:#ffb6c9;text-shadow:0 0 24px rgba(255,120,160,.55)}
+h1.script{font-size:clamp(64px,18vw,110px);margin:0;line-height:1}
+.lead{font-size:clamp(21px,5.6vw,28px);line-height:1.5;max-width:520px;margin:14px 0}
+.small{font-size:17px;opacity:.7;letter-spacing:1px}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.btn{margin-top:26px;padding:14px 34px;font-family:inherit;font-size:21px;font-weight:600;color:#fff;background:linear-gradient(135deg,#e0527f,#b8336a);border:0;border-radius:40px;box-shadow:0 8px 30px rgba(224,82,127,.45);cursor:pointer}
+.btn:active{transform:scale(.97)}
+.counter{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.counter div{min-width:78px;padding:12px 8px;border:1px solid rgba(255,182,201,.35);border-radius:14px;background:rgba(255,255,255,.05)}
+.counter b{display:block;font-size:34px;color:#ffd1dd;font-variant-numeric:tabular-nums}
+.counter span{font-size:14px;opacity:.75;text-transform:uppercase;letter-spacing:1px}
+.envelope{position:relative;width:260px;height:170px;margin:30px auto 10px;cursor:pointer;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.envelope .back{position:absolute;inset:0;background:#c94c74;border-radius:6px}
+.envelope .flap{position:absolute;top:0;left:0;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-top:100px solid #b23e65;transform-origin:top;transition:transform .8s ease;z-index:3}
+.envelope .front{position:absolute;inset:0;border-radius:6px;z-index:2;background:linear-gradient(to top right,#e0688f 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top left,#d95c85 50%,transparent 50%) right/50% 100% no-repeat}
+.envelope .seal{position:absolute;left:50%;top:84px;transform:translate(-50%,-50%);font-size:38px;z-index:4;transition:opacity .4s}
+.envelope .paper{position:absolute;left:14px;right:14px;top:10px;height:150px;background:#fff6f1;border-radius:4px;z-index:1;transition:transform 1s ease .5s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0}
+.envelope.open .paper{transform:translateY(-90px)}
+.letter{max-width:460px;width:100%;max-height:70vh;overflow:auto;background:#fff6f1;color:#5b2335;border-radius:10px;padding:30px 26px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:left;transform:translateY(30px) scale(.96);transition:transform 1.2s ease}
+.scene.on .letter{transform:none}
+.letter .script{color:#b8336a;text-shadow:none}
+.letter p{font-size:21px;line-height:1.6;margin:12px 0}
+.tw::after{content:'|';animation:pulse 1s infinite;color:#ffb6c9}
+.tw.done::after{content:''}
+input{width:min(320px,86vw);margin-top:18px;font-family:inherit;font-size:28px;text-align:center;letter-spacing:3px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,182,201,.5);border-radius:14px;padding:12px;outline:none}
+input:focus{border-color:#ffb6c9;box-shadow:0 0 0 4px rgba(255,182,201,.15)}
+input::placeholder{color:rgba(255,230,238,.4)}
+.err{min-height:26px;margin-top:10px;font-size:19px;color:#ff9fb6}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.lock{font-size:54px}
+.gift{font-size:84px;animation:float 3s ease-in-out infinite}
 </style>
 </head>
 <body>
-<div class="card">
-  <div id="s1">
-    <h1>Eli</h1>
-    <p>Tens uma carta à tua espera…</p>
-    <div class="env" id="env" title="Abrir">💌</div>
-    <p style="font-size:14px;opacity:.7">toca no envelope</p>
+<canvas id="sky"></canvas>
+
+<section class="scene on" id="s0">
+  <h1 class="script">Eli</h1>
+  <p class="lead">Tenho uma coisa para ti…</p>
+  <button class="btn" data-next="s1">Toca aqui, amor</button>
+</section>
+
+<section class="scene" id="s1">
+  <p class="lead tw" data-text="Hoje não estou aí para te entregar isto em mãos, olhar-te nos olhos e ver o teu sorriso…"></p>
+  <p class="lead tw" data-text="Por isso fiz-te este pequeno cantinho, só teu. ✨"></p>
+  <button class="btn" data-next="s2" style="opacity:0;transition:opacity 1s" id="b1">Continuar</button>
+</section>
+
+<section class="scene" id="s2">
+  <p class="lead">Desde <b>14 de dezembro de 2024</b><br>já passaram</p>
+  <div class="counter">
+    <div><b id="cd">0</b><span>dias</span></div>
+    <div><b id="ch">0</b><span>horas</span></div>
+    <div><b id="cm">0</b><span>minutos</span></div>
+    <div><b id="cs">0</b><span>segundos</span></div>
   </div>
-  <div id="s2" class="hidden">
-    <h1>Para ti, Eli</h1>
-    <p class="msg">Mereces um mimo, que cuides de ti… Eu quero e anseio pelos dias ao teu lado, mas mesmo nesses momentos quero que tenhas o teu espaço, o teu descanso, uma massagem 😘😘<br>(love u ❤️)</p>
-    <p class="from">— João</p>
-    <p class="gift">🎁 Há um presente guardado. Para o abrir:</p>
-    <p class="hint">🔒 A data em que tudo começou 💕</p>
-    <input id="pin" inputmode="numeric" placeholder="dd/mm/aaaa" autocomplete="off">
-    <button id="go">Abrir o presente</button>
-    <div class="err" id="err"></div>
+  <p class="lead"><i>…e eu escolhia cada um deles outra vez.</i> ❤️</p>
+  <button class="btn" data-next="s3">Há mais…</button>
+</section>
+
+<section class="scene" id="s3">
+  <p class="lead">Chegou-te uma carta 💌</p>
+  <div class="envelope" id="env">
+    <div class="back"></div><div class="paper"></div><div class="front"></div><div class="flap"></div><div class="seal">❤️</div>
   </div>
-  <div id="s3" class="hidden">
-    <h1>Surpresa! 💆‍♀️</h1>
-    <p class="msg">Massagem + Esfoliação &amp; Circuito de Águas<br><b>Magic Spa by Pestana</b></p>
-    <button id="dl">Descarregar o voucher</button>
-    <p style="font-size:14px;opacity:.7;margin-top:14px">Amo-te ❤️</p>
+  <p class="small pulse">toca no envelope para abrir</p>
+</section>
+
+<section class="scene" id="s4">
+  <div class="letter">
+    <div class="script" style="font-size:40px">Minha Eli,</div>
+    <p>Mereces um mimo, que cuides de ti…</p>
+    <p>Eu quero e anseio pelos dias ao teu lado, mas mesmo nesses momentos quero que tenhas o teu espaço, o teu descanso… <b>uma massagem</b>. 😘😘</p>
+    <p>Love u ❤️</p>
+    <div class="script" style="font-size:34px;text-align:right">João</div>
   </div>
-</div>
+  <button class="btn" data-next="s5">Abrir o presente 🎁</button>
+</section>
+
+<section class="scene" id="s5">
+  <div class="lock">🔒</div>
+  <p class="lead">O teu presente está fechado a sete chaves.<br>A chave é…</p>
+  <p class="lead script" style="font-size:34px">a data em que tudo começou 💕</p>
+  <input id="pin" inputmode="numeric" placeholder="dd/mm/aaaa" autocomplete="off">
+  <button class="btn" id="go">Desbloquear</button>
+  <div class="err" id="err"></div>
+</section>
+
+<section class="scene" id="s6">
+  <div class="gift">💆‍♀️</div>
+  <h1 class="script" style="font-size:clamp(48px,13vw,80px)">Surpresa!</h1>
+  <p class="lead">Massagem + Esfoliação<br>&amp; Circuito de Águas<br><b>Magic Spa by Pestana</b></p>
+  <p class="lead" style="font-size:19px;opacity:.85">Um dia só para ti — escolhe o spa e a data que quiseres.</p>
+  <button class="btn" id="dl">Descarregar o voucher</button>
+  <p class="lead script" style="font-size:38px;margin-top:26px">Amo-te ❤️</p>
+</section>
+
 <script>
-for(let i=0;i<14;i++){const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💕','💗','🌸'][i%4];h.style.left=Math.random()*100+'vw';h.style.animationDuration=(7+Math.random()*8)+'s';h.style.animationDelay=(Math.random()*10)+'s';document.body.appendChild(h)}
-const $=id=>document.getElementById(id);let url;
-$('env').onclick=()=>{$('s1').classList.add('hidden');$('s2').classList.remove('hidden');$('s2').classList.add('fade')};
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');let W,H,stars=[],hearts=[],burst=[];const D=devicePixelRatio||1;
+function rs(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'}
+addEventListener('resize',rs);rs();
+for(let i=0;i<160;i++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,p:Math.random()*6});
+function heart(x,y,s,c,a){cx.save();cx.globalAlpha=a;cx.fillStyle=c;cx.translate(x,y);cx.scale(s,s);cx.beginPath();cx.moveTo(0,3);cx.bezierCurveTo(0,0,-5,-1,-5,2.5);cx.bezierCurveTo(-5,5.5,-1,7.5,0,10);cx.bezierCurveTo(1,7.5,5,5.5,5,2.5);cx.bezierCurveTo(5,-1,0,0,0,3);cx.fill();cx.restore()}
+const COL=['#ff7aa2','#ffb6c9','#e0527f','#ffd1dd'];
+setInterval(()=>hearts.push({x:Math.random()*W,y:H+30,s:(Math.random()*1.6+.8)*D,v:(Math.random()*.5+.3)*D,w:Math.random()*6,c:COL[Math.random()*4|0]}),700);
+function loop(t){cx.clearRect(0,0,W,H);
+ for(const s of stars){cx.globalAlpha=.4+.6*Math.abs(Math.sin(t/1400+s.p));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x*W,s.y*H*.85,s.r*D,0,7);cx.fill()}
+ hearts=hearts.filter(h=>h.y>-40);for(const h of hearts){h.y-=h.v;heart(h.x+Math.sin(t/900+h.w)*15,h.y,h.s,h.c,.55)}
+ burst=burst.filter(b=>b.a>0);for(const b of burst){b.x+=b.vx;b.y+=b.vy;b.vy+=.06*D;b.a-=.008;heart(b.x,b.y,b.s,b.c,Math.max(b.a,0))}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+function boom(){for(let i=0;i<140;i++){const a=Math.random()*7,v=(Math.random()*7+2)*D;burst.push({x:W/2,y:H*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3*D,s:(Math.random()*2+1)*D,a:1,c:[...COL,'#fff'][Math.random()*5|0]})}}
+
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');if(id==='s1')typeAll()}
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>go(b.dataset.next));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function type(el){const t=[...el.dataset.text];for(let i=0;i<=t.length;i++){el.textContent=t.slice(0,i).join('');await sleep(45)}el.classList.add('done')}
+let typed=false;async function typeAll(){if(typed)return;typed=true;await sleep(900);for(const el of document.querySelectorAll('#s1 .tw')){await type(el);await sleep(700)}$('b1').style.opacity=1}
+
+const start=new Date('2024-12-14T00:00:00Z');
+function tick(){let s=Math.floor((Date.now()-start)/1000);$('cd').textContent=Math.floor(s/86400).toLocaleString('pt-PT');$('ch').textContent=Math.floor(s%86400/3600);$('cm').textContent=Math.floor(s%3600/60);$('cs').textContent=s%60}
+tick();setInterval(tick,1000);
+
+$('env').onclick=()=>{$('env').classList.add('open');setTimeout(()=>go('s4'),1900)};
+
+let url;
 function norm(s){let d=s.replace(/\D/g,'');if(d.length===6)d=d.slice(0,4)+'20'+d.slice(4);if(d.length===8&&d.startsWith('20'))d=d.slice(6,8)+d.slice(4,6)+d.slice(0,4);return d}
 async function unlock(){
-  const pin=norm($('pin').value);$('err').textContent='';
-  try{
-    const buf=new Uint8Array(await (await fetch('voucher.enc')).arrayBuffer());
-    const salt=buf.slice(0,16),iv=buf.slice(16,28),ct=buf.slice(28);
-    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:300000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    const pdf=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);
-    url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
-    $('s2').classList.add('hidden');$('s3').classList.remove('hidden');$('s3').classList.add('fade');
-  }catch(e){$('err').textContent='Hmm… não é essa a data 😜 tenta outra vez';$('pin').classList.add('shake');setTimeout(()=>$('pin').classList.remove('shake'),400)}
+ $('err').textContent='';
+ try{
+  const buf=new Uint8Array(await (await fetch('voucher.enc')).arrayBuffer());
+  const salt=buf.slice(0,16),iv=buf.slice(16,28),ct=buf.slice(28);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm($('pin').value)),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:300000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pdf=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);
+  url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+  $('pin').blur();go('s6');boom();setTimeout(boom,700);
+ }catch(e){$('err').textContent='Hmm… não foi nesse dia 😜 tenta outra vez';$('pin').classList.add('shake');setTimeout(()=>$('pin').classList.remove('shake'),450)}
 }
 $('go').onclick=unlock;$('pin').onkeydown=e=>{if(e.key==='Enter')unlock()};
-$('dl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='Voucher-Massagem-Eli.pdf';document.body.appendChild(a);a.click();a.remove()};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='Voucher-Massagem-Eli.pdf';document.body.appendChild(a);a.click();a.remove();boom()};
 </script>
 </body>
 </html>
