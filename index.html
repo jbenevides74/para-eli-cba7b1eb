@@ -50,7 +50,7 @@ input::placeholder{color:rgba(255,230,238,.4)}
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .lock{font-size:54px}
 .gift{font-size:84px;animation:float 3s ease-in-out infinite}
-#ytbg,div#ytbg,iframe#ytbg{position:fixed!important;left:-9999px!important;top:0!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;border:0!important;z-index:-1!important}
+#bgm{position:fixed!important;left:-9999px!important;top:0!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;border:0!important;z-index:-1!important}
 #music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;width:50px;height:50px;padding:0;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:21px;line-height:1;color:#fff;background:linear-gradient(135deg,#e0527f,#b8336a);border:1px solid rgba(255,182,201,.45);border-radius:50%;box-shadow:0 8px 24px rgba(224,82,127,.45);cursor:pointer;transition:transform .2s,box-shadow .2s}
 #music:active{transform:scale(.94)}
 #music[aria-pressed="true"]{box-shadow:0 8px 28px rgba(255,150,180,.65)}
@@ -58,7 +58,7 @@ input::placeholder{color:rgba(255,230,238,.4)}
 </head>
 <body>
 <canvas id="sky"></canvas>
-<div id="ytbg" aria-hidden="true"></div>
+<audio id="bgm" src="musica.mp3" preload="auto" loop playsinline></audio>
 <button id="music" type="button" aria-label="Tocar música" aria-pressed="false">🔇</button>
 
 <section class="scene on" id="s0">
@@ -139,27 +139,21 @@ requestAnimationFrame(loop);
 function boom(){for(let i=0;i<140;i++){const a=Math.random()*7,v=(Math.random()*7+2)*D;burst.push({x:W/2,y:H*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3*D,s:(Math.random()*2+1)*D,a:1,c:[...COL,'#fff'][Math.random()*5|0]})}}
 
 const $=id=>document.getElementById(id);
-/* --- música de fundo (YouTube: Irina Barros - Viaja) --- */
-const YTID='J3i8EtawtM4',YTSTART=22;
-let ytPlayer=null,ytReady=false,ytWanted=false,ytPlaying=false;
+/* --- música de fundo (MP3 local: Irina Barros - Viaja) --- */
+const bgm=$('bgm');
+bgm.volume=0.6;
 function setMusicUi(on){const b=$('music');b.textContent=on?'🎵':'🔇';b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Pausar música':'Tocar música')}
-function ytPlay(){ytWanted=true;if(!ytReady||!ytPlayer)return;try{ytPlayer.playVideo()}catch(e){}}
-function ytToggle(){if(ytPlaying){ytWanted=false;try{ytPlayer.pauseVideo()}catch(e){}ytPlaying=false;setMusicUi(false)}else ytPlay()}
-function ytOnReady(){ytReady=true;try{ytPlayer.setVolume(60)}catch(e){}if(ytWanted)ytPlay()}
-function ytOnState(e){const s=e.data;if(s===1||s===3){ytPlaying=true;setMusicUi(true)}else if(s===0){if(ytWanted){try{ytPlayer.seekTo(YTSTART);ytPlayer.playVideo()}catch(_){}}else{ytPlaying=false;setMusicUi(false)}}else{ytPlaying=false;setMusicUi(false)}}
-function ytOnError(){ytPlaying=false;setMusicUi(false)}
-(function loadYT(){
- const s=document.createElement('script');s.async=true;s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
- window.onYouTubeIframeAPIReady=function(){
-  const o={width:'1',height:'1',videoId:YTID,playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,loop:1,playlist:YTID,start:YTSTART},events:{onReady:ytOnReady,onStateChange:ytOnState,onError:ytOnError}};
-  if(location.protocol==='https:'||location.protocol==='http:')o.origin=location.origin;
-  ytPlayer=window.ytPlayer=new YT.Player('ytbg',o);
- };
-})();
-$('music').onclick=ytToggle;
+function bgmPlay(){try{const p=bgm.play();if(p&&p.catch)p.catch(()=>{setMusicUi(false)})}catch(e){setMusicUi(false)}}
+function bgmToggle(){if(bgm.paused)bgmPlay();else bgm.pause()}
+bgm.addEventListener('play',()=>setMusicUi(true));
+bgm.addEventListener('playing',()=>setMusicUi(true));
+bgm.addEventListener('pause',()=>setMusicUi(false));
+bgm.addEventListener('ended',()=>setMusicUi(false));
+bgm.addEventListener('error',()=>setMusicUi(false));
+$('music').onclick=bgmToggle;
 setMusicUi(false);
 function go(id){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');if(id==='s1')typeAll()}
-document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{if(b.closest('#s0'))ytPlay();go(b.dataset.next)});
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{if(b.closest('#s0'))bgmPlay();go(b.dataset.next)});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function type(el){const t=[...el.dataset.text];for(let i=0;i<=t.length;i++){el.textContent=t.slice(0,i).join('');await sleep(45)}el.classList.add('done')}
 let typed=false;async function typeAll(){if(typed)return;typed=true;await sleep(900);for(const el of document.querySelectorAll('#s1 .tw')){await type(el);await sleep(700)}$('b1').style.opacity=1}
