@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Para a Eli 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Quicksand,sans-serif;color:#5a2e3b;background:linear-gradient(160deg,#ffe3ea,#fbd0dc 50%,#f6c1d3);overflow-x:hidden}
+.heart{position:fixed;bottom:-30px;font-size:20px;opacity:.6;animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.card{position:relative;width:min(92vw,420px);background:#fff8fa;border-radius:22px;padding:34px 26px;text-align:center;box-shadow:0 18px 50px rgba(160,60,90,.25)}
+h1{font-family:'Dancing Script',cursive;font-size:44px;margin:0 0 6px;color:#c2416b}
+.env{font-size:72px;cursor:pointer;animation:bob 2s ease-in-out infinite;user-select:none}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hidden{display:none}
+.fade{animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.msg{font-size:18px;line-height:1.6;margin:18px 0}
+.from{font-family:'Dancing Script',cursive;font-size:26px;color:#c2416b}
+input{width:100%;font-size:22px;text-align:center;padding:12px;border:2px solid #f0b3c6;border-radius:14px;outline:none;font-family:inherit;color:#5a2e3b;letter-spacing:2px}
+input:focus{border-color:#c2416b}
+button{margin-top:14px;width:100%;padding:14px;font-size:18px;font-family:inherit;font-weight:600;color:#fff;background:#c2416b;border:0;border-radius:14px;cursor:pointer}
+button:active{transform:scale(.98)}
+.hint{font-size:15px;opacity:.8;margin:8px 0 14px}
+.err{color:#b00030;min-height:22px;margin-top:8px;font-size:15px}
+.gift{font-size:15px;opacity:.85;margin-top:16px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="s1">
+    <h1>Eli</h1>
+    <p>Tens uma carta à tua espera…</p>
+    <div class="env" id="env" title="Abrir">💌</div>
+    <p style="font-size:14px;opacity:.7">toca no envelope</p>
+  </div>
+  <div id="s2" class="hidden">
+    <h1>Para ti, Eli</h1>
+    <p class="msg">Mereces um mimo, que cuides de ti… Eu quero e anseio pelos dias ao teu lado, mas mesmo nesses momentos quero que tenhas o teu espaço, o teu descanso, uma massagem 😘😘<br>(love u ❤️)</p>
+    <p class="from">— João</p>
+    <p class="gift">🎁 Há um presente guardado. Para o abrir:</p>
+    <p class="hint">🔒 A data em que tudo começou 💕</p>
+    <input id="pin" inputmode="numeric" placeholder="dd/mm/aaaa" autocomplete="off">
+    <button id="go">Abrir o presente</button>
+    <div class="err" id="err"></div>
+  </div>
+  <div id="s3" class="hidden">
+    <h1>Surpresa! 💆‍♀️</h1>
+    <p class="msg">Massagem + Esfoliação &amp; Circuito de Águas<br><b>Magic Spa by Pestana</b></p>
+    <button id="dl">Descarregar o voucher</button>
+    <p style="font-size:14px;opacity:.7;margin-top:14px">Amo-te ❤️</p>
+  </div>
+</div>
+<script>
+for(let i=0;i<14;i++){const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💕','💗','🌸'][i%4];h.style.left=Math.random()*100+'vw';h.style.animationDuration=(7+Math.random()*8)+'s';h.style.animationDelay=(Math.random()*10)+'s';document.body.appendChild(h)}
+const $=id=>document.getElementById(id);let url;
+$('env').onclick=()=>{$('s1').classList.add('hidden');$('s2').classList.remove('hidden');$('s2').classList.add('fade')};
+function norm(s){let d=s.replace(/\D/g,'');if(d.length===6)d=d.slice(0,4)+'20'+d.slice(4);if(d.length===8&&d.startsWith('20'))d=d.slice(6,8)+d.slice(4,6)+d.slice(0,4);return d}
+async function unlock(){
+  const pin=norm($('pin').value);$('err').textContent='';
+  try{
+    const buf=new Uint8Array(await (await fetch('voucher.enc')).arrayBuffer());
+    const salt=buf.slice(0,16),iv=buf.slice(16,28),ct=buf.slice(28);
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:300000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const pdf=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);
+    url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+    $('s2').classList.add('hidden');$('s3').classList.remove('hidden');$('s3').classList.add('fade');
+  }catch(e){$('err').textContent='Hmm… não é essa a data 😜 tenta outra vez';$('pin').classList.add('shake');setTimeout(()=>$('pin').classList.remove('shake'),400)}
+}
+$('go').onclick=unlock;$('pin').onkeydown=e=>{if(e.key==='Enter')unlock()};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='Voucher-Massagem-Eli.pdf';document.body.appendChild(a);a.click();a.remove()};
+</script>
+</body>
+</html>
