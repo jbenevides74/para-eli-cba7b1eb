@@ -68,7 +68,7 @@ input::placeholder{color:rgba(255,230,238,.4)}
 </section>
 
 <section class="scene" id="s2">
-  <p class="lead">Desde <b>14 de dezembro de 2024</b><br>já passaram</p>
+  <p class="lead">Desde <b>14 de dezembro de 2026</b><br>já passaram</p>
   <div class="counter">
     <div><b id="cd">0</b><span>dias</span></div>
     <div><b id="ch">0</b><span>horas</span></div>
@@ -93,7 +93,7 @@ input::placeholder{color:rgba(255,230,238,.4)}
     <p>Mereces um mimo, que cuides de ti…</p>
     <p>Eu quero e anseio pelos dias ao teu lado, mas mesmo nesses momentos quero que tenhas o teu espaço, o teu descanso… <b>uma massagem</b>. 😘😘</p>
     <p>Love u ❤️</p>
-    <div class="script" style="font-size:34px;text-align:right">João</div>
+    <div class="script" style="font-size:34px;text-align:right">Matheus</div>
   </div>
   <button class="btn" data-next="s5">Abrir o presente 🎁</button>
 </section>
@@ -139,7 +139,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function type(el){const t=[...el.dataset.text];for(let i=0;i<=t.length;i++){el.textContent=t.slice(0,i).join('');await sleep(45)}el.classList.add('done')}
 let typed=false;async function typeAll(){if(typed)return;typed=true;await sleep(900);for(const el of document.querySelectorAll('#s1 .tw')){await type(el);await sleep(700)}$('b1').style.opacity=1}
 
-const start=new Date('2024-12-14T00:00:00Z');
+const start=new Date('2026-12-14T00:00:00Z');
 function tick(){let s=Math.floor((Date.now()-start)/1000);$('cd').textContent=Math.floor(s/86400).toLocaleString('pt-PT');$('ch').textContent=Math.floor(s%86400/3600);$('cm').textContent=Math.floor(s%3600/60);$('cs').textContent=s%60}
 tick();setInterval(tick,1000);
 
